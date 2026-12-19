@@ -395,7 +395,7 @@ def health() -> dict[str, object]:
     try:
         installed_models = client.list().models
 
-    except (httpx.HTTPError, ollama.ResponseError) as exc:
+    except (ConnectionError, httpx.HTTPError, ollama.ResponseError) as exc:
         raise HTTPException(
             status_code=503,
             detail=f"Unable to check Ollama at {OLLAMA_HOST}: {exc}",
@@ -420,7 +420,7 @@ def run_agents(data: AgentRunRequest) -> dict[str, object]:
     try:
         return run_agent_workflow(data)
 
-    except (httpx.HTTPError, ollama.ResponseError) as exc:
+    except (ConnectionError, httpx.HTTPError, ollama.ResponseError) as exc:
         raise HTTPException(
             status_code=502,
             detail=f"Unable to get a response from Ollama using {MODEL}: {exc}",

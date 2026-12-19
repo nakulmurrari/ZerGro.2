@@ -33,6 +33,23 @@ def sample_request() -> AgentRunRequest:
 
 
 class AgentWorkflowTests(unittest.TestCase):
+    @patch(
+        "backend.server.client.list",
+        side_effect=ConnectionError("connection refused"),
+    )
+    def test_health_reports_unavailable_ollama_connection_with_cors(self, _list_models):
+        response = TestClient(app).get(
+            "/api/health",
+            headers={"Origin": "https://zergro2.vercel.app"},
+        )
+
+        self.assertEqual(response.status_code, 503)
+        self.assertIn("Unable to check Ollama", response.json()["detail"])
+        self.assertEqual(
+            response.headers["access-control-allow-origin"],
+            "https://zergro2.vercel.app",
+        )
+
     @patch("backend.server.client.list", return_value=SimpleNamespace(models=[]))
     def test_health_reports_when_model_is_not_installed(self, _list_models):
         response = TestClient(app).get("/api/health")
@@ -112,6 +129,24 @@ class AgentWorkflowTests(unittest.TestCase):
         })
         self.assertEqual(body["final_decision"], "TRANSFER")
         self.assertEqual(ask_llm.call_count, 6)
+
+    @patch(
+        "backend.server.ask_llm",
+        side_effect=ConnectionError("connection refused"),
+    )
+    def test_agent_api_reports_unavailable_ollama_connection_with_cors(self, _ask_llm):
+        response = TestClient(app).post(
+            "/api/agents/run",
+            json=sample_request().model_dump(),
+            headers={"Origin": "https://zergro2.vercel.app"},
+        )
+
+        self.assertEqual(response.status_code, 502)
+        self.assertIn("Unable to get a response from Ollama", response.json()["detail"])
+        self.assertEqual(
+            response.headers["access-control-allow-origin"],
+            "https://zergro2.vercel.app",
+        )
 
 
 if __name__ == "__main__":
