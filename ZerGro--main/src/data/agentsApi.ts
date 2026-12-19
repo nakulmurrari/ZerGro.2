@@ -33,7 +33,7 @@ export interface AgentRunResult {
   final_decision: string;
 }
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000';
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
 
 export async function runAgents(input: AgentRunInput): Promise<AgentRunResult> {
   const response = await fetch(`${API_BASE_URL}/api/agents/run`, {
