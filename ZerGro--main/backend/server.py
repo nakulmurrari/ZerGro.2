@@ -32,8 +32,9 @@ if not CORS_ORIGINS:
         "http://localhost:4173",
         "http://127.0.0.1:4173",
     ]
-if "https://zergro2.vercel.app" not in CORS_ORIGINS:
-    CORS_ORIGINS.append("https://zergro2.vercel.app")
+for origin in ("https://zergro2.vercel.app", "http://localhost:5173"):
+    if origin not in CORS_ORIGINS:
+        CORS_ORIGINS.append(origin)
 
 client = ollama.Client(host=OLLAMA_HOST)
 
@@ -43,8 +44,9 @@ app = FastAPI(title="ZERGRO AI Agents")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
-    allow_methods=["GET", "POST", "PUT"],
-    allow_headers=["Content-Type"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
