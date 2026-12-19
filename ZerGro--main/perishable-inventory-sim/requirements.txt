@@ -4,5 +4,5 @@ python-dotenv>=1.0,<2
 numpy
 pandas
 scipy
-scikit-learn
+scikit-learn==1.9.1
 
