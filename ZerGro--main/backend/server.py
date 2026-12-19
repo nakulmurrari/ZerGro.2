@@ -13,7 +13,10 @@ from pydantic import BaseModel, Field
 
 load_dotenv()
 
-from .auth import authenticate_user, create_session, initialize_auth_database, revoke_session
+if __package__:
+    from .auth import authenticate_user, create_session, initialize_auth_database, revoke_session
+else:
+    from auth import authenticate_user, create_session, initialize_auth_database, revoke_session
 
 MODEL = os.getenv("OLLAMA_MODEL", "qwen3.5:4b")
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
