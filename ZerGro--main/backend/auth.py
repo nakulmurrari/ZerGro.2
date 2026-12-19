@@ -3,6 +3,7 @@ import hmac
 import os
 import secrets
 import sqlite3
+import tempfile
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -11,10 +12,15 @@ from typing import Any, Iterator
 import psycopg
 
 DATABASE_URL = os.getenv("DATABASE_URL")
+DEFAULT_AUTH_DATABASE_PATH = (
+    Path(tempfile.gettempdir()) / "zergro" / "auth.sqlite3"
+    if os.getenv("VERCEL") == "1"
+    else Path.home() / ".zergro" / "auth.sqlite3"
+)
 AUTH_DATABASE_PATH = Path(
     os.getenv(
         "AUTH_DATABASE_PATH",
-        str(Path.home() / ".zergro" / "auth.sqlite3"),
+        str(DEFAULT_AUTH_DATABASE_PATH),
     )
 )
 
