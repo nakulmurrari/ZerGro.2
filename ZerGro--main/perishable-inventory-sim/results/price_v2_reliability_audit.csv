@@ -1,0 +1,61 @@
+sku_id,product_name,discount_percentage,training_support,matched_store_product_pairs,matched_validation_records,baseline_sales,discounted_sales,estimated_change_percentage,response_std,positive_response_share,screening_passed,status,reason,causal_effect_validated,approved_for_integration
+P001,Milk,5,647,80,734,1.8067248856545903,2.8524649199499876,57.88042455155078,24.504874546669505,100.0,False,REVIEW_REQUIRED,Large estimated response,False,False
+P001,Milk,10,628,69,584,1.5577377911335302,1.7171662262770429,10.234613042770203,12.16732847209823,79.60000000000001,False,REVIEW_REQUIRED,Sharp response decrease,False,False
+P001,Milk,15,293,29,260,1.2689683753824657,1.7868380919429765,40.81029335379816,24.372578611080296,96.15384615384616,True,EXPERIMENTAL_CANDIDATE,Preliminary screening passed,False,False
+P001,Milk,20,690,112,1030,1.3219348269125313,2.0170197596560073,52.580877558608094,32.25844164019767,95.0,False,REVIEW_REQUIRED,Large estimated response,False,False
+P001,Milk,25,454,36,330,1.472053947697877,2.5584086162685833,73.79856358319205,36.26753592259087,100.0,False,REVIEW_REQUIRED,Large estimated response,False,False
+P001,Milk,30,455,59,581,1.7249551528353488,2.6407026581729505,53.08819210936391,29.16560501732309,100.0,False,REVIEW_REQUIRED,Large estimated response; Sharp response decrease,False,False
+P002,Bread,5,99,7,73,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P002,Bread,10,509,70,531,1.4409684138144108,1.444200599686003,0.2243065039181813,4.559531316561177,48.8,True,EXPERIMENTAL_CANDIDATE,Preliminary screening passed,False,False
+P002,Bread,15,285,37,241,1.468512183042004,1.6915483120048196,15.187897760630008,10.031895974497134,91.28630705394191,True,EXPERIMENTAL_CANDIDATE,Preliminary screening passed,False,False
+P002,Bread,20,1253,206,1406,1.3612746024712536,1.5649779755699973,14.964164668094249,10.674782947873013,87.6,True,EXPERIMENTAL_CANDIDATE,Preliminary screening passed,False,False
+P002,Bread,25,2382,269,1733,1.3072456127851242,1.5599123086128521,19.328173172401343,12.426306707061489,95.8,True,EXPERIMENTAL_CANDIDATE,Preliminary screening passed,False,False
+P002,Bread,30,1348,190,1338,1.3314184864379612,1.6029328371365335,20.39286321049769,15.721073923070747,85.6,True,EXPERIMENTAL_CANDIDATE,Preliminary screening passed,False,False
+P003,Banana,5,38,3,43,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P003,Banana,10,61,3,45,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P003,Banana,15,52,3,30,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P003,Banana,20,436,96,1288,3.393413915186229,3.8672629740677174,13.963786049232496,4.2725249591170815,100.0,True,EXPERIMENTAL_CANDIDATE,Preliminary screening passed,False,False
+P003,Banana,25,19,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P003,Banana,30,10,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P004,Tomato,5,27,2,19,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P004,Tomato,10,62,5,32,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P004,Tomato,15,45,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P004,Tomato,20,71,1,3,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P004,Tomato,25,49,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P004,Tomato,30,70,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P005,Apple,5,0,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P005,Apple,10,3,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P005,Apple,15,2,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P005,Apple,20,15,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P005,Apple,25,33,2,3,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P005,Apple,30,15,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P006,Yogurt,5,14,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P006,Yogurt,10,144,14,47,,,,,,False,REVIEW_REQUIRED,Low validation coverage,False,False
+P006,Yogurt,15,151,26,86,,,,,,False,REVIEW_REQUIRED,Low validation coverage,False,False
+P006,Yogurt,20,55,2,6,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P006,Yogurt,25,175,20,88,,,,,,False,REVIEW_REQUIRED,Low validation coverage,False,False
+P006,Yogurt,30,8,1,4,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P007,Spinach,5,0,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P007,Spinach,10,0,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P007,Spinach,15,34,6,2,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P007,Spinach,20,0,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P007,Spinach,25,2,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P007,Spinach,30,0,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P008,Strawberry,5,2,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P008,Strawberry,10,4,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P008,Strawberry,15,127,8,74,,,,,,False,REVIEW_REQUIRED,Low matched pair coverage; Low validation coverage,False,False
+P008,Strawberry,20,154,18,134,1.7061599384848305,2.3014253387085173,34.889191030491375,7.866346636603898,100.0,True,EXPERIMENTAL_CANDIDATE,Preliminary screening passed,False,False
+P008,Strawberry,25,18,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P008,Strawberry,30,5,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P009,Carrot,5,50,5,36,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P009,Carrot,10,83,8,59,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P009,Carrot,15,7,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P009,Carrot,20,3,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P009,Carrot,25,181,31,225,1.157853045878254,1.4411233643913266,24.46513566824937,11.638011922543164,99.11111111111111,True,EXPERIMENTAL_CANDIDATE,Preliminary screening passed,False,False
+P009,Carrot,30,13,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P010,Mushroom,5,0,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P010,Mushroom,10,0,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P010,Mushroom,15,0,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P010,Mushroom,20,1,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False
+P010,Mushroom,25,149,32,117,1.0078202984595233,1.0502833554493005,4.213355997560586,8.958911979901306,88.03418803418803,True,EXPERIMENTAL_CANDIDATE,Preliminary screening passed,False,False
+P010,Mushroom,30,0,0,0,,,,,,False,REVIEW_REQUIRED,Low discount support; Low matched pair coverage; Low validation coverage,False,False

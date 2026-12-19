@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-results/
+results/*
+!results/price_v2_reliability_audit.csv
 data/raw/
 *.log
