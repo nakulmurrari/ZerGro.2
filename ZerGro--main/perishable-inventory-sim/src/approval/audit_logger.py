@@ -1,8 +1,10 @@
 
 import json
 import copy
+import os
 from pathlib import Path
 from datetime import datetime, timezone
+from tempfile import gettempdir
 from uuid import uuid4
 
 
@@ -13,7 +15,10 @@ class AuditLogger:
 
     def __init__(self):
 
-        self.output_dir = ROOT / "results" / "approval"
+        if os.getenv("VERCEL"):
+            self.output_dir = Path(gettempdir()) / "zergro" / "approval"
+        else:
+            self.output_dir = ROOT / "results" / "approval"
 
         self.output_dir.mkdir(
             parents=True,
