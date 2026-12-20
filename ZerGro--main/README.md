@@ -48,15 +48,23 @@ must be hosted separately; Vercel cannot reach services running only on your com
    `python -m uvicorn engine_api:app --host 0.0.0.0 --port $PORT`.
 5. Configure these variables on the backend hosts:
    - `CORS_ORIGINS`: your exact Vercel site origin, such as `https://your-site.vercel.app`
-   - `OLLAMA_HOST` and `OLLAMA_MODEL`: a model server reachable from both API hosts
+   - For direct Ollama Cloud, set `OLLAMA_API_MODE=cloud`, `OLLAMA_HOST=https://ollama.com`,
+     `OLLAMA_MODEL=gemma4:31b` (or another model available to your account), and
+     `OLLAMA_API_KEY` from [Ollama API keys](https://ollama.com/settings/keys).
+     Add the key as a server environment variable only; never commit it or use a `VITE_` name.
+   - For a protected remote Ollama server instead, set `OLLAMA_API_MODE=local`,
+     `OLLAMA_HOST` to its HTTPS base URL, `OLLAMA_MODEL` to an installed model, and
+     `OLLAMA_API_KEY` if the server's authentication proxy requires bearer auth.
    - `DATABASE_URL`: managed PostgreSQL URL on the general API host for shared persistence
 6. Configure these Vercel environment variables for Production (and Preview if needed):
-   - `VITE_API_BASE_URL`: the general API origin, with no `/api` path
+   - `VITE_API_URL`: the general API origin, with no `/api` path
    - `VITE_ENGINE_API_URL`: the Intelligence Engine origin, with no `/api/engine` path
    Then redeploy so Vite includes the new values.
 7. Verify `https://<general-api>/api/health` and
-   `https://<engine-api>/api/engine/health`, then test sign-in, inventory, plans, product
-   graphs, purchase orders, and AI analysis on the Vercel URL.
+   `https://<engine-api>/api/engine/llm/health`. For the Engine, confirm `llm_ready` and
+   `model_available` are `true`, then trigger an explanation and confirm
+   `explanation_source` is `Ollama`. Cloud models do not support schema-constrained output;
+   the Engine still validates the returned evidence and falls back if the response is invalid.
 
 Do not put database passwords, Ollama credentials, or other secrets in `VITE_*` variables;
 Vite embeds those values in public browser code. Current sign-in is client-side demo

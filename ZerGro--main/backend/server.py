@@ -18,8 +18,19 @@ if __package__:
 else:
     from auth import authenticate_user, create_session, initialize_auth_database, revoke_session
 
-MODEL = os.getenv("OLLAMA_MODEL", "qwen3.5:4b")
-OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+OLLAMA_API_MODE = os.getenv("OLLAMA_API_MODE", "local").strip().lower()
+if OLLAMA_API_MODE not in {"local", "cloud"}:
+    raise ValueError("OLLAMA_API_MODE must be 'local' or 'cloud'.")
+
+MODEL = os.getenv(
+    "OLLAMA_MODEL",
+    "gemma4:31b" if OLLAMA_API_MODE == "cloud" else "qwen3.5:4b",
+)
+OLLAMA_HOST = os.getenv(
+    "OLLAMA_HOST",
+    "https://ollama.com" if OLLAMA_API_MODE == "cloud" else "http://localhost:11434",
+)
+OLLAMA_API_KEY = os.getenv("OLLAMA_API_KEY")
 DATABASE_URL = os.getenv("DATABASE_URL")
 CORS_ORIGINS = [
     origin.strip().rstrip("/")
@@ -39,7 +50,19 @@ for origin in ("https://zergro2.vercel.app", "http://localhost:5173"):
     if origin not in CORS_ORIGINS:
         CORS_ORIGINS.append(origin)
 
-client = ollama.Client(host=OLLAMA_HOST)
+def create_ollama_client(
+    host: str,
+    api_key: str | None,
+) -> ollama.Client:
+    headers = (
+        {"Authorization": f"Bearer {api_key}"}
+        if api_key
+        else None
+    )
+    return ollama.Client(host=host, headers=headers)
+
+
+client = create_ollama_client(OLLAMA_HOST, OLLAMA_API_KEY)
 
 app = FastAPI(title="ZERGRO AI Agents")
 

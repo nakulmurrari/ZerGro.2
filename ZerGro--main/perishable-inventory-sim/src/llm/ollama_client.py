@@ -12,18 +12,49 @@ class OllamaClient:
         self,
         model=None,
         base_url=None,
-        timeout=180
+        timeout=180,
+        api_mode=None,
+        api_key=None
     ):
+
+        self.api_mode = (
+            api_mode
+            or os.environ.get("OLLAMA_API_MODE", "local")
+        ).strip().lower()
+
+        if self.api_mode not in {"local", "cloud"}:
+            raise ValueError(
+                "OLLAMA_API_MODE must be 'local' or 'cloud'."
+            )
+
+        default_model = (
+            "gemma4:31b"
+            if self.api_mode == "cloud"
+            else "qwen3.5:4b"
+        )
 
         self.model = model or os.environ.get(
             "OLLAMA_MODEL",
-            "qwen3.5:4b"
+            default_model
         )
+
+        default_url = (
+            "https://ollama.com"
+            if self.api_mode == "cloud"
+            else "http://127.0.0.1:11434"
+        )
+
         self.base_url = (
             base_url
             or os.environ.get("OLLAMA_HOST")
-            or "http://127.0.0.1:11434"
+            or default_url
         ).rstrip("/")
+
+        self.api_key = (
+            api_key
+            if api_key is not None
+            else os.environ.get("OLLAMA_API_KEY")
+        )
         self.timeout = timeout
 
         print("Ollama Client initialized successfully.")
@@ -37,12 +68,19 @@ class OllamaClient:
         if payload is not None:
             data = json.dumps(payload).encode("utf-8")
 
+        headers = {
+            "Content-Type": "application/json"
+        }
+
+        if self.api_key:
+            headers["Authorization"] = (
+                f"Bearer {self.api_key}"
+            )
+
         request = urllib.request.Request(
             url,
             data=data,
-            headers={
-                "Content-Type": "application/json"
-            },
+            headers=headers,
             method="POST" if payload is not None else "GET"
         )
 
@@ -123,35 +161,61 @@ class OllamaClient:
                 "error": "Prompt cannot be empty."
             }
 
-        payload = {
-            "model": self.model,
-            "prompt": prompt,
-            "stream": False,
-            "think": False,
-            "keep_alive": "5m",
-            "options": {
-                "temperature": 0,
-                "num_predict": max_tokens,
-                "num_ctx": 4096
+        if self.api_mode == "cloud":
+            messages = []
+
+            if system_prompt:
+                messages.append({
+                    "role": "system",
+                    "content": system_prompt
+                })
+
+            messages.append({
+                "role": "user",
+                "content": prompt
+            })
+
+            payload = {
+                "model": self.model,
+                "messages": messages,
+                "stream": False,
+                "options": {
+                    "temperature": 0,
+                    "num_predict": max_tokens
+                }
             }
-        }
 
-        if system_prompt:
+            endpoint = "/api/chat"
 
-            payload["system"] = system_prompt
+        else:
+            payload = {
+                "model": self.model,
+                "prompt": prompt,
+                "stream": False,
+                "think": False,
+                "keep_alive": "5m",
+                "options": {
+                    "temperature": 0,
+                    "num_predict": max_tokens,
+                    "num_ctx": 4096
+                }
+            }
 
-        if json_schema is not None:
+            if system_prompt:
+                payload["system"] = system_prompt
 
-            payload["format"] = json_schema
+            if json_schema is not None:
+                payload["format"] = json_schema
 
-        elif json_mode:
+            elif json_mode:
+                payload["format"] = "json"
 
-            payload["format"] = "json"
+            endpoint = "/api/generate"
 
         try:
 
             result = self.request(
-                "/api/generate",
+                endpoint,
                 payload
             )
 
@@ -165,9 +229,13 @@ class OllamaClient:
                     "Model response was truncated."
                 )
 
-            text = self.clean_response(
-                result.get("response", "")
+            response_text = (
+                result.get("message", {}).get("content", "")
+                if self.api_mode == "cloud"
+                else result.get("response", "")
             )
+
+            text = self.clean_response(response_text)
 
             if not text:
 
